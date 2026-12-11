@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useSearch } from "wouter";
+import { getDiscordLoginUrl } from "@/lib/discordLogin";
+import { getRegistrationTournamentId } from "@/lib/tournamentRegistrationLink";
 import {
   Ban,
   ExternalLink,
@@ -303,7 +306,9 @@ function MapPick({
 }
 
 export default function TeamManagement() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const search = useSearch();
+  const registrationId = getRegistrationTournamentId(search);
   const isDiscordUser = user?.loginMethod === "discord";
   const utils = trpc.useUtils();
   const [teamName, setTeamName] = useState("");
@@ -410,6 +415,11 @@ export default function TeamManagement() {
   });
   const hasTeamMembership = (query.data?.teams.length ?? 0) > 0;
 
+  if (loading)
+    return (
+      <section className="container py-16">Loading team management…</section>
+    );
+
   if (!isDiscordUser)
     return (
       <section className="container py-16">
@@ -421,11 +431,11 @@ export default function TeamManagement() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-white/70">
-              Sign in with Discord to create teams, manage rosters, and accept
-              invitations.
+              Sign in with Discord to create teams, manage rosters, and register
+              for tournaments.
             </p>
             <Button asChild>
-              <a href="/api/auth/discord/login">
+              <a href={getDiscordLoginUrl()}>
                 <LogIn className="mr-2 h-4 w-4" /> Continue with Discord
               </a>
             </Button>
@@ -433,6 +443,12 @@ export default function TeamManagement() {
         </Card>
       </section>
     );
+
+  const registrationTournament = tournamentQuery.data?.tournaments.find(
+    tournament => tournament.id === registrationId
+  );
+  const captainTeams =
+    tournamentQuery.data?.teams.filter(team => team.role === "captain") ?? [];
 
   return (
     <section className="container py-10 text-white">
@@ -442,6 +458,61 @@ export default function TeamManagement() {
         </p>
         <h1 className="font-display text-4xl md:text-6xl">Team Management</h1>
       </div>
+      {registrationId !== null && (
+        <Card className="mb-6 border-yellow-400/40 bg-black/75 text-white">
+          <CardHeader>
+            <CardTitle className="text-yellow-300">
+              {registrationTournament
+                ? `Register for ${registrationTournament.name}`
+                : "Tournament registration"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {tournamentQuery.isLoading ? (
+              <p>Loading registration…</p>
+            ) : tournamentQuery.isError ? (
+              <p>
+                Registration could not be loaded. Please refresh and try again.
+              </p>
+            ) : !registrationTournament ? (
+              <p>This tournament is not currently accepting registrations.</p>
+            ) : captainTeams.length === 0 ? (
+              <p>Create a team below or sign in as its captain to register.</p>
+            ) : (
+              captainTeams.map(team => {
+                const submission = team.submissions.find(
+                  item => item.tournamentId === registrationId
+                );
+                return (
+                  <div
+                    key={team.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded border border-white/10 p-3"
+                  >
+                    <span>{team.name}</span>
+                    <Button
+                      disabled={
+                        Boolean(submission) || submitToTournament.isPending
+                      }
+                      onClick={() =>
+                        submitToTournament.mutate({
+                          teamId: team.id,
+                          tournamentId: registrationTournament.id,
+                        })
+                      }
+                    >
+                      {submission
+                        ? submission.status === "pending"
+                          ? "Pending approval"
+                          : submission.status
+                        : "Register team"}
+                    </Button>
+                  </div>
+                );
+              })
+            )}
+          </CardContent>
+        </Card>
+      )}
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
         <div className="space-y-6">
           {!query.isLoading && !hasTeamMembership ? (

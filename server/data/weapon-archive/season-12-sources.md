@@ -14,3 +14,16 @@ Pike damage is 50, M60 RPM is 600, and full Dagger backstab remains 340; do not 
 New Light equipment uses the official Infiltrator group artwork as an illustrative thumbnail, rather than invented item icons. Sonar Grenade's Medium entry shares the existing Light image. All previous public archive URLs remain available.
 
 Downloaded XLSX SHA-256: aaee329e247acfc818adf14a0454cee2f45b33cfdf2ca4a4e00c178770bfa9be
+
+## December 10 update
+
+Krome 12.0.0 launch snapshot retained for unchanged fields; official deltas applied through 12.7.0. No fresh spreadsheet measurements claimed. Affected damage, magazine and shot counts recalculated at 175/250/325 HP. Non-burst TTK uses uninterrupted shot intervals; 93R burst timing remains unavailable. Flamethrower timings exclude burning.
+
+- 12.1.0: https://www.reachthefinals.com/patchnotes/12-10
+- 12.2.0: https://www.reachthefinals.com/patchnotes/12-20
+- 12.3.0: https://www.reachthefinals.com/patchnotes/12-30
+- 12.3.1: https://www.reachthefinals.com/patchnotes/12-31
+- 12.4.0: https://www.reachthefinals.com/patchnotes/12-40
+- 12.5.0: https://www.reachthefinals.com/patchnotes/12-50/
+- 12.6.0: https://www.reachthefinals.com/patchnotes/12-60
+- 12.7.0: https://www.reachthefinals.com/patchnotes/12-70

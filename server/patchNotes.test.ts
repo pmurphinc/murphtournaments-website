@@ -78,7 +78,7 @@ describe("patchNotes.getAll", () => {
     const caller = appRouter.createCaller(ctx);
     const result = await caller.patchNotes.getAll();
 
-    expect(result).toHaveLength(12);
+    expect(result).toHaveLength(22);
     expect(result.find(note => note.version === "12.0.0")).toMatchObject({
       id: -12000,
       title: "PRIME TIME — Season 12 (12.0.0)",
@@ -90,10 +90,13 @@ describe("patchNotes.getAll", () => {
     expect(result.find(note => note.version === "12.0.0")?.content).toContain(
       "M60: Fire rate 580 → 600 RPM"
     );
-    expect(result[0].version).toBe("hotfix-2026-10-21");
+    expect(result[0].version).toBe("12.7.0");
     expect(result[0].content).toContain(
-      "Still Planned — Not Part of This Hotfix"
+      "Solo Showdown leaves core matchmaking"
     );
+    expect(
+      result.find(note => note.version === "hotfix-2026-10-21")?.content
+    ).toContain("Still Planned — Not Part of This Hotfix");
     const retrospective = result.find(
       note => note.version === "respec-order-3-retrospective"
     );
@@ -207,7 +210,7 @@ describe("patchNotes.getAll", () => {
     const caller = appRouter.createCaller(ctx);
     const result = await caller.patchNotes.getAll();
 
-    expect(result).toHaveLength(10);
+    expect(result).toHaveLength(20);
     expect(result.find(note => note.version === "12.0.0")).toMatchObject({
       id: -12000,
       title: "PRIME TIME — Season 12 (12.0.0)",
@@ -222,7 +225,7 @@ describe("patchNotes.getAll", () => {
     const caller = appRouter.createCaller(ctx);
     const result = await caller.patchNotes.getAll();
 
-    expect(result).toHaveLength(10);
+    expect(result).toHaveLength(20);
     expect(result.find(note => note.version === "12.0.0")).toMatchObject({
       id: -12000,
       title: "PRIME TIME — Season 12 (12.0.0)",

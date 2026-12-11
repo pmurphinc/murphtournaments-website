@@ -73,6 +73,117 @@ export const cleanPatchNoteContent = (content: string) => {
 
 export const WEBSITE_PATCH_NOTES: WebsitePatchNote[] = [
   {
+    id: -101270,
+    title: "Update 12.7.0 — Third anniversary and midseason balance",
+    date: "2026.12.10",
+    version: "12.7.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-70",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-70",
+    isGameUpdate: 1,
+    content:
+      "Jingle Blast (6v6), Yule Breakers collection, NTMR champion bundle and NVIDIA Reflex 2 Frame Warp. Solo Showdown leaves core matchmaking; private matches are planned. Ranked Score returns to World Tour; spawn and team-wipe audio improvements. Heavy ADS speed 1.5 → 1.8m/s; Cashout vault opening 10 → 15s and spawn preview 5 → 10s. Shockwave: tap for knockback, charge 0.5s for 2s glitch. Mimic uses player rather than environmental damage. 93R damage 24 → 25; CB-01 damage 85 → 88, RPM 82 → 66, ADS zoom 0.25 → 0.2s. Chimera damage 48 → 47, RPM 280 → 260. Flamethrower impact 26 → 30, heat/tick 25 → 60 with heat stacking corrected. LH1 damage 40 → 42. Minigun aiming/crouch speed 1.15/1.25 → 1.38m/s. Pike and SR-84 scope glint 180° → 60°; SR-84 damage 122 → 130, headshot multiplier 2 → 1.75. Sledgehammer secondary attack collision improved; RPG environmental radius 2 → 3m. Bernal structures sturdier; explosive canister breaches more reliably.",
+  },
+  {
+    id: -12009,
+    title: "Cashout Changes — Season 13 proposal",
+    date: "2026.12.09",
+    version: "s13-cashout-proposal",
+    url: "https://www.reachthefinals.com/patchnotes/s12-cashout-changes",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/s12-cashout-changes",
+    isGameUpdate: 0,
+    content:
+      "Embark is considering reducing Cashout and Ranked from 24 players / 3 rounds to 12 players / 2 rounds to improve matchmaking and shorten matches. An in-game survey is planned for 12.11; scoring, objective spawns, Double Jeopardy and wipe penalties are under review. This is a proposal, not a live rule change.",
+  },
+  {
+    id: -12008,
+    title: "Year 4 — Executive Producer letter",
+    date: "2026.12.08",
+    version: "year-4-letter",
+    url: "https://www.reachthefinals.com/patchnotes/three-year-anniversary",
+    sourceUrl:
+      "https://www.reachthefinals.com/patchnotes/three-year-anniversary",
+    isGameUpdate: 0,
+    content:
+      "Embark plans to focus on Cashout, matchmaking, competitive integrity, social features and performance. Season 13 is planned for February and Season 15 for the next major annual update. NTMR won the 2026 Grand Major in Stockholm.",
+  },
+  {
+    id: -101260,
+    title: "Update 12.6.0 — Anniversary and Grand Major results",
+    date: "2026.12.03",
+    version: "12.6.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-60",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-60",
+    isGameUpdate: 1,
+    content:
+      "NTMR crowned champions in Stockholm. Anniversary bundle and store offers. No numerical equipment balance changes listed.",
+  },
+  {
+    id: -101250,
+    title: "Update 12.5.0 — Grand Major 2026",
+    date: "2026.11.26",
+    version: "12.5.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-50/",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-50/",
+    isGameUpdate: 1,
+    content:
+      "Grand Major preview, Primetimer and Major Force cosmetics, and event drops. No numerical equipment balance changes listed.",
+  },
+  {
+    id: -101240,
+    title: "Update 12.4.0 — Store refresh",
+    date: "2026.11.19",
+    version: "12.4.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-40",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-40",
+    isGameUpdate: 1,
+    content:
+      "Couch Contestant cosmetics. No numerical equipment balance changes listed.",
+  },
+  {
+    id: -101231,
+    title: "Update 12.3.1 — Hotfix",
+    date: "2026.11.17",
+    version: "12.3.1",
+    url: "https://www.reachthefinals.com/patchnotes/12-31",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-31",
+    isGameUpdate: 1,
+    content:
+      "Fixed Steam performance degradation in prolonged sessions and controller sponsor UI and Xbox subscription screen issues.",
+  },
+  {
+    id: -101230,
+    title: "Update 12.3.0 — Balance and Grand Major content",
+    date: "2026.11.12",
+    version: "12.3.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-30",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-30",
+    isGameUpdate: 1,
+    content:
+      "Flamethrower impact 30 → 26, heat/tick 50 → 25; Cerberus heat/pellet 3.38 → 8.46. Burning damage/tick 16 → 15, maximum 32 → 45. Dome Shield health 600 → 400 and decay 100 → 66/s. Healing Emitter 20 → 15 HP/s; H+ Infuser 10 → 7 healing/shot, ammo 20 → 30. Translocator deployment 0 → 0.3s. Shockwave cooldown 12 → 15s, glitch 2 → 1s, structural connection damage 3000 → 1000. C4, Breach Drill and Breach Charge breach more reliably. Head Hunter returns; esports bundles and event pass; fixes to spectator controls and ultrawide display.",
+  },
+  {
+    id: -101220,
+    title: "Update 12.2.0 — Medium weapon tuning",
+    date: "2026.11.05",
+    version: "12.2.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-20",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-20",
+    isGameUpdate: 1,
+    content:
+      "AKM magazine 34 → 36. Chimera-XB damage 47 → 48 and RPM 260 → 280. FCAR damage 23 → 25, RPM 530 → 500, magazine 25 → 20.",
+  },
+  {
+    id: -101210,
+    title: "Update 12.1.0 — Weapon and gadget tuning",
+    date: "2026.10.29",
+    version: "12.1.0",
+    url: "https://www.reachthefinals.com/patchnotes/12-10",
+    sourceUrl: "https://www.reachthefinals.com/patchnotes/12-10",
+    isGameUpdate: 1,
+    content:
+      "CB-01 damage 88 → 85; Pike headshot multiplier 1.75 → 1.5. Translocator range 70 → 50m. Shorter shotgun hit markers and a toggle; fixes to contracts, Mimic and UI.",
+  },
+  {
     id: -12001,
     title: "Season 12 Hotfix & Upcoming Fixes",
     date: "2026.10.21",

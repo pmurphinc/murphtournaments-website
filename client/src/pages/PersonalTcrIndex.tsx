@@ -1,4 +1,6 @@
 import { Fragment, useState } from "react";
+import { toast } from "sonner";
+import { tournamentRegistrationPath } from "@/lib/tournamentRegistrationLink";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -400,6 +402,25 @@ export default function PersonalTcrIndex() {
                             ? "Close registration"
                             : "Open registration"}
                         </DropdownMenuItem>
+                        {tournament.registrationOpen === 1 && (
+                          <DropdownMenuItem
+                            className={menuItemClass}
+                            onSelect={async () => {
+                              const url = new URL(
+                                tournamentRegistrationPath(tournament.id),
+                                window.location.origin
+                              ).href;
+                              try {
+                                await navigator.clipboard.writeText(url);
+                                toast.success("Registration link copied");
+                              } catch {
+                                toast.error("Could not copy registration link");
+                              }
+                            }}
+                          >
+                            Copy registration link
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuSeparator className="bg-[var(--mt-steel-line)]" />
                         <DropdownMenuLabel className={menuLabelClass}>
                           Visibility

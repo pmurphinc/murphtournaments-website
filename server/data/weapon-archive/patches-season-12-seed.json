@@ -16,5 +16,77 @@
     "seasonLabel": "Season 12",
     "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-01",
     "sourceType": "official"
+  },
+  {
+    "id": "patch_12_1_0",
+    "versionLabel": "12.1.0",
+    "title": "Update 12.1.0",
+    "patchDate": "2026-10-29",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-10",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_2_0",
+    "versionLabel": "12.2.0",
+    "title": "Update 12.2.0",
+    "patchDate": "2026-11-05",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-20",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_3_0",
+    "versionLabel": "12.3.0",
+    "title": "Update 12.3.0",
+    "patchDate": "2026-11-12",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-30",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_3_1",
+    "versionLabel": "12.3.1",
+    "title": "Update 12.3.1",
+    "patchDate": "2026-11-17",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-31",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_4_0",
+    "versionLabel": "12.4.0",
+    "title": "Update 12.4.0",
+    "patchDate": "2026-11-19",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-40",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_5_0",
+    "versionLabel": "12.5.0",
+    "title": "Update 12.5.0",
+    "patchDate": "2026-11-26",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-50/",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_6_0",
+    "versionLabel": "12.6.0",
+    "title": "Update 12.6.0",
+    "patchDate": "2026-12-03",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-60",
+    "sourceType": "official"
+  },
+  {
+    "id": "patch_12_7_0",
+    "versionLabel": "12.7.0",
+    "title": "Update 12.7.0",
+    "patchDate": "2026-12-10",
+    "seasonLabel": "Season 12",
+    "sourceUrl": "https://www.reachthefinals.com/patchnotes/12-70",
+    "sourceType": "official"
   }
 ]
