@@ -111,7 +111,7 @@ describe("Update 11.3.0 archive data", () => {
     async (slug, bodyDamage, headDamage, damagePerMagazine) => {
       const detail = await getWeaponArchiveDetail(slug);
 
-      expect(detail?.baselineSource?.versionLabel).toBe("12.0.0");
+      expect(detail?.baselineSource?.versionLabel).toBe("12.7.0");
       expect(detail?.baselineStats[0]).toMatchObject({
         bodyDamage,
         headDamage,
@@ -200,7 +200,7 @@ describe("Update 11.6.0 archive data", () => {
 
   it("advances numeric baseline stats affected by 11.6", async () => {
     const akm = await getWeaponArchiveDetail("akm");
-    expect(akm?.baselineSource?.versionLabel).toBe("12.0.0");
+    expect(akm?.baselineSource?.versionLabel).toBe("12.7.0");
     expect(akm?.baselineStats[0]).toMatchObject({
       bodyDamage: 21,
       headDamage: 31.5,
@@ -280,12 +280,12 @@ describe("Update 11.6.0 archive data", () => {
 });
 
 describe("Update 11.7.0 archive data", () => {
-  it("records the official Shockwave glitch buff as the latest Medium specialization change", async () => {
+  it("retains the original Shockwave glitch buff in its history", async () => {
     const detail = await getWeaponArchiveDetail("shockwave-medium");
 
     expect(detail).not.toBeNull();
-    expect(detail?.weapon.latestPatch).toBe("11.7.0");
-    expect(detail?.weapon.latestPatchDate).toBe("2026-08-27");
+    expect(detail?.weapon.latestPatch).toBe("12.7.0");
+    expect(detail?.weapon.latestPatchDate).toBe("2026-12-10");
 
     const update = detail?.history.find(
       entry => entry.patch.versionLabel === "11.7.0"
@@ -353,7 +353,7 @@ describe("Respec Order 3.0 archive data", () => {
     const pike = await getWeaponArchiveDetail("pike-556");
     const bfr = await getWeaponArchiveDetail("bfm-titan");
 
-    expect(pike?.baselineSource?.versionLabel).toBe("12.0.0");
+    expect(pike?.baselineSource?.versionLabel).toBe("12.7.0");
     expect(pike?.baselineStats[0]?.bodyDamage).toBe(50);
     expect(bfr?.baselineStats[0]?.bodyDamage).toBe(95);
   });
@@ -365,25 +365,27 @@ describe("Season 12 live weapon stats", () => {
     ["cb-01-repeater", 88, 132],
     ["chimera-xb", 47, 70.5],
     ["ks-23", 100, null],
-    ["lh1", 40, 80],
+    ["lh1", 42, 84],
     ["mgl32", 97, null],
     ["p90", 15, 22.5],
-    ["pike-556", 50, 87.5],
+    ["pike-556", 50, 75],
     ["r357", 76, 152],
-    ["sr-84", 122, 244],
+    ["sr-84", 130, 227.5],
     ["sword", 100, null],
     ["dual-blades", 120, null],
     ["riot-shield", 90, null],
   ])(
-    "reconciles %s with Krome 12.0.0 and the official launch",
+    "reconciles %s with the Krome launch baseline and official patches",
     async (slug, bodyDamage, headDamage) => {
       const detail = await getWeaponArchiveDetail(String(slug));
-      expect(detail?.baselineSource?.versionLabel).toBe("12.0.0");
+      expect(detail?.baselineSource?.versionLabel).toBe("12.7.0");
       expect(detail?.baselineStats[0]).toMatchObject({
         bodyDamage,
         headDamage,
       });
-      expect(detail?.history[0].patch.versionLabel).toBe("12.0.0");
+      expect(
+        detail?.history.some(entry => entry.patch.versionLabel === "12.0.0")
+      ).toBe(true);
     }
   );
 
@@ -406,9 +408,9 @@ describe("Season 12 live weapon stats", () => {
     expect(lh1).toMatchObject({
       damageDropoffMinRange: 35,
       damageDropoffMaxRange: 45,
-      damagePerMagazine: 600,
+      damagePerMagazine: 630,
       stkLightBody: 5,
-      stkHeavyBody: 9,
+      stkHeavyBody: 8,
     });
     expect(JSON.parse(lh1?.rawValues ?? "{}").damageDropoffMinRange).toBe(
       "35m"
@@ -456,6 +458,41 @@ describe("Season 12 live weapon stats", () => {
     "sonar-grenade-medium",
   ])("includes %s and its launch history", async slug => {
     const detail = await getWeaponArchiveDetail(slug);
-    expect(detail?.history[0].patch.versionLabel).toBe("12.0.0");
+    expect(
+      detail?.history.some(entry => entry.patch.versionLabel === "12.0.0")
+    ).toBe(true);
+  });
+});
+
+describe("December 10 balance snapshot", () => {
+  it.each([
+    ["93r", 25, 1000, 27],
+    ["cb-01-repeater", 88, 66, 8],
+    ["akm", 21, 600, 36],
+    ["fcar", 25, 500, 20],
+    ["chimera-xb", 47, 260, 15],
+  ])(
+    "updates %s live stats and history",
+    async (slug, damage, rpm, magazine) => {
+      const detail = await getWeaponArchiveDetail(slug);
+      expect(detail?.baselineStats[0]).toMatchObject({
+        bodyDamage: damage,
+        rateOfFireRpm: rpm,
+        magazineSize: magazine,
+        damagePerMagazine: damage * magazine,
+      });
+      expect(
+        detail?.history.some(entry =>
+          ["12.2.0", "12.7.0"].includes(entry.patch.versionLabel)
+        )
+      ).toBe(true);
+    }
+  );
+  it("retains the Shockwave nerf and subsequent rework", async () => {
+    const detail = await getWeaponArchiveDetail("shockwave-medium");
+    expect(detail?.history[0].patch.versionLabel).toBe("12.7.0");
+    expect(
+      detail?.history.some(entry => entry.patch.versionLabel === "12.3.0")
+    ).toBe(true);
   });
 });

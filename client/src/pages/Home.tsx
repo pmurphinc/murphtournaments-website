@@ -27,7 +27,7 @@ import {
 
 const DISCORD_URL = "https://discord.gg/kcmdxmBgnC";
 
-// Editorial summaries of Embark's PRIME TIME launch notes and Krome 12.0.0, checked October 21, 2026.
+// Editorial summaries of PRIME TIME and official updates through December 10, 2026.
 const SEASON_12_HIGHLIGHTS = [
   {
     title: "The Infiltrator",
@@ -38,10 +38,10 @@ const SEASON_12_HIGHLIGHTS = [
   },
   {
     title: "Solo Showdown",
-    label: "New mode · Beta",
+    label: "Beta concluded · 12.7.0",
     description:
-      "12 solo contestants compete across three rounds drawn from eight mini-modes. Earn cash to survive elimination between rounds and become the last contestant standing.",
-    href: "https://www.youtube.com/watch?v=Zv-sXV5mKs8",
+      "Solo Showdown has left the core rotation. Embark intends to bring it to private matches and future limited-time events.",
+    href: "/patchnotes?version=12.7.0#patch-12-7-0",
   },
   {
     title: "Classic arenas rebuilt",
@@ -144,32 +144,32 @@ export default function Home() {
                       Season 12 · PRIME TIME
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--mt-muted)]">
-                      Update 12.0.0 · October 20, 2026
+                      Update 12.7.0 · December 10, 2026
                     </span>
                   </div>
                   <h2 className="text-2xl font-black uppercase leading-tight text-[var(--mt-off-white)] sm:text-3xl">
-                    PRIME TIME: Season 12 is here
+                    PRIME TIME: Third anniversary update
                   </h2>
                   <p className="mt-3 text-sm leading-6 text-[var(--mt-muted)]">
-                    Season 12 brings a new Light playstyle, a solo tournament
-                    mode and a major evolution of the arenas and game show.
-                    Explore the launch highlights and current balance changes
-                    below.
+                    The midseason update adds Jingle Blast, holiday rewards,
+                    Reflex 2 and major balance changes. Explore the latest
+                    competitive news and Season 12 highlights below.
                   </p>
                 </div>
                 <a
-                  href="/patchnotes?version=12.0.0#patch-12-0-0"
+                  href="/patchnotes?version=12.7.0#patch-12-7-0"
                   className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-[var(--mt-gold)] px-5 font-mono text-xs font-black uppercase tracking-widest text-[var(--mt-gold-foreground)] transition hover:bg-[var(--mt-gold-bright)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mt-gold-bright)]"
                 >
-                  Read the Launch Notes
+                  Read Update 12.7.0
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
 
               <p className="mt-5 text-sm leading-6 text-[var(--mt-muted)]">
-                Weapon stats now use Krome’s 12.0.0 data: CB-01 damage 88,
-                Pike-556 damage 50, LH1 damage 40 and M60 fire rate 600 RPM.
-                Body-shot comparisons use 175 / 250 / 325 HP.{" "}
+                Weapon stats use the launch baseline plus official balance
+                through 12.7.0: CB-01 88 damage at 66 RPM, LH1 42 damage, FCAR
+                25 damage at 500 RPM and SR-84 130 damage. Body-shot comparisons
+                use 175 / 250 / 325 HP.{" "}
                 <a
                   href="/balance-archive"
                   className="font-bold text-[var(--mt-gold-bright)] underline underline-offset-4"
@@ -179,13 +179,14 @@ export default function Home() {
                 .
               </p>
               <p className="mt-3 text-sm leading-6 text-[var(--mt-muted)]">
-                October 21 hotfix: console stability, Turret targeting and
-                Grappling Hook fixes. No new damage changes are listed.{" "}
+                NTMR won the 2026 Grand Major. Embark is also exploring a
+                12-player, two-round Cashout and Ranked format for Season 13.
+                This proposal is not yet a live rule change.{" "}
                 <a
-                  href="/patchnotes?version=hotfix-2026-10-21#patch-hotfix-2026-10-21"
+                  href="/patchnotes?version=s13-cashout-proposal#patch-s13-cashout-proposal"
                   className="font-bold text-[var(--mt-gold-bright)] underline underline-offset-4"
                 >
-                  Read the hotfix and planned UI fixes
+                  Read the Cashout proposal
                 </a>
                 .
               </p>
@@ -245,15 +246,15 @@ export default function Home() {
                     >
                       {highlight.href.startsWith("https://")
                         ? "Watch the reveal"
-                        : "Read the retrospective"}
+                        : "Read the update"}
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </a>
                   </article>
                 ))}
               </div>
               <p className="mt-6 border-t border-[var(--mt-steel-line)] pt-5 text-xs leading-5 text-[var(--mt-muted)]">
-                Highlights from Embark’s official Season 12 launch notes. For
-                detailed balance changes and update history,{" "}
+                Highlights from Embark’s Season 12 launch and subsequent
+                updates. For detailed balance changes and update history,{" "}
                 <a
                   href="/patchnotes"
                   className="font-bold text-[var(--mt-gold-bright)] underline underline-offset-4"
