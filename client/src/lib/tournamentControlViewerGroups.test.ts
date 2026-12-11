@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   getViewerGroupDragPositions,
+  getViewerGroupHeaderStyle,
   getViewerGroupStartPositions,
 } from "../pages/TournamentControlViewer";
 
@@ -87,5 +88,41 @@ describe("viewer group movement", () => {
         "round-1"
       ).get(1)
     ).toEqual({ x: 200, y: 220 });
+  });
+});
+
+describe("viewer group title scaling", () => {
+  const frame = { x: 120, y: 200, width: 800, height: 372 };
+
+  it.each([0.1, 0.2, 0.5, 1, 1.8])(
+    "keeps the title above and within the group at %s zoom",
+    zoom => {
+      const style = getViewerGroupHeaderStyle(frame, zoom);
+      const scale = Math.sqrt(zoom);
+
+      expect(style.left).toBeCloseTo(frame.x * zoom);
+      expect(style.maxWidth * scale).toBeCloseTo(frame.width * zoom);
+      expect(style.top + style.height * scale).toBeCloseTo(
+        (frame.y - 4) * zoom
+      );
+      expect(style.transform).toBe(`scale(${scale})`);
+    }
+  );
+
+  it("reduces title size at 20% zoom without shrinking it as much as a lobby", () => {
+    const overview = getViewerGroupHeaderStyle(frame, 0.2);
+    const normal = getViewerGroupHeaderStyle(frame, 1);
+    expect(overview.height * Math.sqrt(0.2)).toBeLessThan(normal.height / 2);
+    expect(Math.sqrt(0.2)).toBeGreaterThan(0.2);
+    expect(normal.transform).toBe("scale(1)");
+  });
+
+  it("keeps the title on canvas when its group is moved to the top-left edge", () => {
+    const style = getViewerGroupHeaderStyle({ ...frame, x: -36, y: -36 }, 0.2);
+    expect(style.left).toBe(0);
+    expect(style.top).toBe(0);
+    expect(style.maxWidth * Math.sqrt(0.2)).toBeCloseTo(
+      (frame.width - 36) * 0.2
+    );
   });
 });

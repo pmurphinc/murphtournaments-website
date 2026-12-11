@@ -38,6 +38,7 @@ import {
   type CanvasPanStart,
   type CanvasPoint,
   type GroupDragPositionStart,
+  type RoundFrameBounds,
 } from "@/lib/tournamentControlBoard";
 
 type ViewerGame = {
@@ -67,6 +68,25 @@ type ViewerGroupDrag = GroupDragPositionStart & {
   groupId: string;
   pointerId: number;
 };
+
+// Scale labels more gently than the lobby cards so they remain legible in an
+// overview without retaining a full-size, screen-space drag handle.
+export function getViewerGroupHeaderStyle(
+  frame: RoundFrameBounds,
+  zoom: number
+) {
+  const scale = Math.sqrt(zoom);
+  const height = 32;
+  const left = Math.max(0, frame.x * zoom);
+  return {
+    left,
+    top: Math.max(0, (frame.y - 4) * zoom - height * scale),
+    height,
+    maxWidth: Math.max(0, ((frame.x + frame.width) * zoom - left) / scale),
+    transform: `scale(${scale})`,
+    transformOrigin: "top left",
+  };
+}
 
 export function getViewerGroupStartPositions(
   games: readonly Pick<
@@ -865,7 +885,7 @@ export default function TournamentControlViewer() {
               );
             })}
           </div>
-          {/* Keep labels outside the scaled board: text and drag targets stay readable. */}
+          {/* Labels use a gentler zoom curve than the board for overview legibility. */}
           {roundFrames.map(frame => (
             <button
               key={`${frame.groupId}-header`}
@@ -873,12 +893,9 @@ export default function TournamentControlViewer() {
               data-no-canvas-pan="true"
               data-round-group-header="true"
               aria-label={`Move ${frame.label} group in your viewer layout`}
-              title="Drag to move this group. Arrow keys move it; Shift moves farther. Reset restores the official layout."
-              className={`absolute z-30 min-h-11 max-w-xs touch-none select-none break-words rounded-md border-2 px-3 py-2 text-left font-mono text-lg font-black uppercase leading-tight tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD700] ${frame.theme.label} ${groupDrag?.groupId === frame.groupId ? "cursor-grabbing" : "cursor-grab"}`}
-              style={{
-                left: Math.max(0, frame.x * zoom + 20),
-                top: Math.max(0, frame.y * zoom - 52),
-              }}
+              title={`${frame.label} — Drag to move this group. Arrow keys move it; Shift moves farther. Reset restores the official layout.`}
+              className={`absolute z-30 flex w-max touch-none select-none items-center rounded-md border-2 px-2 text-left font-mono text-lg font-black uppercase leading-tight tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD700] ${frame.theme.label} ${groupDrag?.groupId === frame.groupId ? "cursor-grabbing" : "cursor-grab"}`}
+              style={getViewerGroupHeaderStyle(frame, zoom)}
               onPointerDown={event => {
                 if (
                   event.button !== 0 ||
@@ -936,7 +953,7 @@ export default function TournamentControlViewer() {
                 );
               }}
             >
-              {frame.label}
+              <span className="min-w-0 truncate">{frame.label}</span>
             </button>
           ))}
         </div>
